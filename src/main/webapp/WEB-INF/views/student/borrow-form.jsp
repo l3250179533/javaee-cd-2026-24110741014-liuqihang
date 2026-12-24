@@ -44,5 +44,20 @@
         </form>
     </div>
 </div>
+<script>
+    // 归还时间输入框限定可选区间：最早当前时间之后 1 分钟，最晚 30 天后，与后端校验保持一致
+    (function () {
+        var input = document.querySelector('input[name="planReturnTime"]');
+        if (!input) { return; }
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
+        function toLocalValue(d) {
+            return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+                + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        }
+        var now = new Date();
+        input.min = toLocalValue(new Date(now.getTime() + 60 * 1000));
+        input.max = toLocalValue(new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000));
+    })();
+</script>
 </body>
 </html>
