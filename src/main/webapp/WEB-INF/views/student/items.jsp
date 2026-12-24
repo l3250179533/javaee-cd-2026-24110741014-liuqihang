@@ -12,7 +12,7 @@
             <select name="category" onchange="document.getElementById('filterForm').submit();">
                 <option value="all" ${selectedCategory == 'all' ? 'selected' : ''}>全部分类</option>
                 <c:forEach items="${categories}" var="cat">
-                    <option value="${cat}" ${selectedCategory == cat ? 'selected' : ''}>${cat}</option>
+                    <option value="<c:out value='${cat}'/>" ${selectedCategory == cat ? 'selected' : ''}><c:out value="${cat}"/></option>
                 </c:forEach>
             </select>
         </form>
@@ -37,10 +37,10 @@
         </c:if>
         <c:forEach items="${items}" var="item">
             <tr>
-                <td>${item.itemNo}</td>
-                <td>${item.itemName}</td>
-                <td>${item.category}</td>
-                <td>${item.location}</td>
+                <td><c:out value="${item.itemNo}"/></td>
+                <td><c:out value="${item.itemName}"/></td>
+                <td><c:out value="${item.category}"/></td>
+                <td><c:out value="${item.location}"/></td>
                 <td>${item.totalQty}</td>
                 <td>
                     <c:choose>
@@ -55,7 +55,7 @@
                         </c:otherwise>
                     </c:choose>
                 </td>
-                <td>${item.description}</td>
+                <td><c:out value="${item.description}"/></td>
                 <td>
                     <c:choose>
                         <c:when test="${item.borrowable}">
