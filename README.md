@@ -62,6 +62,7 @@
 │   ├── 设计/数据库设计说明书.md     ER、表结构、状态机、索引、一致性
 │   ├── 设计/接口清单.md             全部端点的方法/参数/行为
 │   └── 测试/                        测试用例集、测试报告、缺陷登记
+│   └── 答辩/                        答辩演示脚本与 PPT 大纲（含预判问答、故障兜底）
 ├── src/main/java/com/lab/borrow
 │   ├── entity/    UserAccount / EquipmentItem / BorrowRecord / StatItem
 │   ├── dao/       三个 DAO（PreparedStatement，含统计聚合与分类筛选查询）
