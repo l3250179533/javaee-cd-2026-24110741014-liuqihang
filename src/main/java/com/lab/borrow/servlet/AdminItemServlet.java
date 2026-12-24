@@ -83,9 +83,21 @@ public class AdminItemServlet extends HttpServlet {
         String status = req.getParameter("itemStatus");
         String description = trim(req.getParameter("description"));
 
+        // 编辑态主键先校验：手工构造的非法 id 直接回表单，避免 NumberFormatException 变成 500
+        String idStr = trim(req.getParameter("id"));
+        Integer editId = null;
+        if (!idStr.isEmpty()) {
+            if (!idStr.matches("\\d+")) {
+                req.setAttribute("error", "设备 ID 不合法，请从设备列表重新进入编辑");
+                keepForm(req, resp, null, itemNo, itemName, category, location, status, description);
+                return;
+            }
+            editId = Integer.valueOf(idStr);
+        }
+
         if (itemNo.isEmpty() || itemName.isEmpty() || category.isEmpty() || location.isEmpty()) {
             req.setAttribute("error", "编号、名称、分类、存放位置均为必填");
-            keepForm(req, resp, itemNo, itemName, category, location, status, description);
+            keepForm(req, resp, editId, itemNo, itemName, category, location, status, description);
             return;
         }
         int qty;
@@ -96,7 +108,7 @@ public class AdminItemServlet extends HttpServlet {
         }
         if (qty < 0) {
             req.setAttribute("error", "库存数量须为非负整数");
-            keepForm(req, resp, itemNo, itemName, category, location, status, description);
+            keepForm(req, resp, editId, itemNo, itemName, category, location, status, description);
             return;
         }
         if (!"IN_STOCK".equals(status) && !"LENT".equals(status) && !"FIXING".equals(status)) {
@@ -112,12 +124,18 @@ public class AdminItemServlet extends HttpServlet {
         item.setItemStatus(status);
         item.setDescription(description);
 
-        String idStr = req.getParameter("id");
-        if (idStr != null && !idStr.isBlank()) {
-            item.setId(Integer.parseInt(idStr));
-            itemDAO.update(item);
+        int rows;
+        if (editId != null) {
+            item.setId(editId);
+            rows = itemDAO.update(item);
         } else {
-            itemDAO.insert(item);
+            rows = itemDAO.insert(item);
+        }
+        if (rows == 0) {
+            // 编号唯一键冲突等失败：DAO 捕获异常后返回 0，此处回表单提示，避免"看似保存成功"
+            req.setAttribute("error", "保存失败：设备编号 " + itemNo + " 已存在，或数据不合法");
+            keepForm(req, resp, editId, itemNo, itemName, category, location, status, description);
+            return;
         }
         resp.sendRedirect(req.getContextPath() + "/admin/items");
     }
@@ -141,12 +159,13 @@ public class AdminItemServlet extends HttpServlet {
         }
     }
 
-    /** 校验失败时回填表单。 */
-    private void keepForm(HttpServletRequest req, HttpServletResponse resp,
+    /** 校验失败时回填表单（保留 id 以便编辑态重试仍是更新）。 */
+    private void keepForm(HttpServletRequest req, HttpServletResponse resp, Integer id,
                           String itemNo, String itemName, String category,
                           String location, String status, String description)
             throws ServletException, IOException {
         EquipmentItem draft = new EquipmentItem();
+        draft.setId(id);
         draft.setItemNo(itemNo);
         draft.setItemName(itemName);
         draft.setCategory(category);
@@ -154,7 +173,7 @@ public class AdminItemServlet extends HttpServlet {
         draft.setItemStatus(status);
         draft.setDescription(description);
         req.setAttribute("item", draft);
-        req.setAttribute("pageTitle", "设备表单");
+        req.setAttribute("pageTitle", id == null ? "新增设备" : "编辑设备");
         req.getRequestDispatcher("/WEB-INF/views/admin/item-form.jsp").forward(req, resp);
     }
 

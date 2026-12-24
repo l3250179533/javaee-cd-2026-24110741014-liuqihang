@@ -5,14 +5,10 @@
 <div class="page">
     <h3>设备管理</h3>
 
-    <%
-    String msg = request.getParameter("msg");
-    if (msg != null && !msg.isEmpty()) {
-    %>
-        <div class="msg-error"><%= msg %></div>
-    <%
-    }
-    %>
+    <%-- 提示信息统一转义输出，避免地址栏参数造成脚本注入 --%>
+    <c:if test="${not empty param.msg}">
+        <div class="msg-error"><c:out value="${param.msg}"/></div>
+    </c:if>
 
     <p>
         <a class="btn" href="<%= request.getContextPath() %>/admin/items?action=add">+ 新增设备</a>
