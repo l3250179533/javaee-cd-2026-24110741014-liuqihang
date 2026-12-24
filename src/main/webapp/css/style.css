@@ -1,0 +1,157 @@
+/* ============================================================
+   校园实验室设备借用管理系统（课程设计版）共享样式
+   主题：绿色系；所有页面统一引用本文件，JSP 内不再写内联样式
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #eef3ee;
+    margin: 0;
+    color: #263238;
+}
+
+/* 顶部横幅 */
+.topbar {
+    background: #2e7d32;
+    color: #fff;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar .brand { font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.topbar .who { font-size: 13px; }
+.topbar a { color: #dcedc8; text-decoration: none; margin-left: 14px; }
+.topbar a:hover { color: #fff; text-decoration: underline; }
+
+/* 导航条 */
+.navbar {
+    background: #fff;
+    padding: 10px 32px;
+    border-bottom: 2px solid #c8e6c9;
+}
+.navbar a {
+    color: #2e7d32;
+    text-decoration: none;
+    margin-right: 22px;
+    font-size: 14px;
+    padding-bottom: 3px;
+}
+.navbar a.active { font-weight: bold; border-bottom: 2px solid #2e7d32; }
+
+/* 主体 */
+.page { margin: 24px 32px; }
+.page h3 { margin: 0 0 14px; color: #2e7d32; }
+
+/* 表格 */
+table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+table.grid th, table.grid td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8f0e8;
+    font-size: 14px;
+}
+table.grid th { background: #e8f5e9; color: #33691e; }
+table.grid tr:hover td { background: #f4faf4; }
+
+/* 按钮 */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn:hover { background: #43a047; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-warn { background: #ef6c00; }
+.btn-warn:hover { background: #f57c00; }
+.btn-danger { background: #c62828; }
+.btn-danger:hover { background: #e53935; }
+.btn-disabled { background: #b0bec5; cursor: not-allowed; }
+
+/* 状态标签 */
+.tag { padding: 2px 10px; border-radius: 10px; font-size: 12px; color: #fff; display: inline-block; }
+.tag-ok     { background: #2e7d32; }
+.tag-warn   { background: #ef6c00; }
+.tag-danger { background: #c62828; }
+.tag-idle   { background: #78909c; }
+
+/* 表单 */
+.form-card {
+    width: 420px;
+    margin: 70px auto;
+    background: #fff;
+    padding: 34px 38px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(46,125,50,0.18);
+}
+.form-card h2 { text-align: center; color: #2e7d32; margin: 0 0 22px; font-size: 20px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 13px; color: #546e5a; }
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.form-group textarea { resize: vertical; min-height: 60px; }
+.form-card button[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.form-card button[type="submit"]:hover { background: #43a047; }
+
+/* 行内小表单（审批意见） */
+.inline-form { display: flex; gap: 6px; align-items: center; }
+.inline-form input { padding: 4px 8px; border: 1px solid #c8e6c9; border-radius: 4px; font-size: 12px; width: 160px; }
+
+/* 提示条 */
+.msg-error   { background: #ffebee; color: #c62828; padding: 9px 14px; border-radius: 4px; font-size: 13px; margin-bottom: 14px; }
+.msg-success { background: #e8f5e9; color: #2e7d32; padding: 9px 14px; border-radius: 4px; font-size: 13px; margin-bottom: 14px; }
+
+/* 筛选条 */
+.filter-bar { margin-bottom: 16px; font-size: 14px; }
+.filter-bar select { padding: 6px 10px; border: 1px solid #c8e6c9; border-radius: 4px; }
+.filter-bar label { margin-right: 8px; color: #546e5a; }
+
+/* 统计卡片 */
+.stat-row { display: flex; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+.stat-card {
+    flex: 1;
+    min-width: 160px;
+    background: #fff;
+    border-top: 3px solid #2e7d32;
+    border-radius: 6px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.stat-card .num { font-size: 28px; font-weight: bold; color: #2e7d32; }
+.stat-card .label { font-size: 13px; color: #78909c; margin-top: 4px; }
+
+/* 空数据 */
+.empty { text-align: center; color: #90a4ae; padding: 30px !important; font-size: 13px; }
+
+/* 页脚 */
+.footnote { margin-top: 18px; font-size: 12px; color: #90a4ae; }
