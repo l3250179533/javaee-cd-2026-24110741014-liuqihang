@@ -75,7 +75,7 @@ CREATE TABLE `borrow_record` (
     `audit_comment`     VARCHAR(255) DEFAULT NULL COMMENT '管理员审批意见（通过/驳回原因）',
     `create_time`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',
     PRIMARY KEY (`id`),
-    KEY `idx_record_applicant` (`applicant_id`),
+    KEY `idx_record_applicant_item` (`applicant_id`, `item_id`) COMMENT '支撑"同一学生同一设备未完结申请"去重查询',
     KEY `idx_record_item` (`item_id`),
     KEY `idx_record_status` (`record_status`),
     CONSTRAINT `fk_record_applicant` FOREIGN KEY (`applicant_id`) REFERENCES `sys_user`(`id`),
