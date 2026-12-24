@@ -19,6 +19,14 @@
             <div class="num">${statusCount['LATE']}</div>
             <div class="label">逾期未还记录</div>
         </div>
+        <div class="stat-card">
+            <div class="num">${emptyStockKinds}</div>
+            <div class="label">零库存设备种类</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">${fixingKinds}</div>
+            <div class="label">维修中设备种类</div>
+        </div>
     </div>
 
     <%-- 按分类聚合 --%>
