@@ -5,14 +5,10 @@
 <div class="page">
     <h3>我的借用申请</h3>
 
-    <%
-    String msg = request.getParameter("msg");
-    if (msg != null && !msg.isEmpty()) {
-    %>
-        <div class="msg-success"><%= msg %></div>
-    <%
-    }
-    %>
+    <%-- 提示信息转义输出，避免地址栏参数造成脚本注入 --%>
+    <c:if test="${not empty param.msg}">
+        <div class="msg-success"><c:out value="${param.msg}"/></div>
+    </c:if>
 
     <table class="grid">
         <thead>
@@ -33,9 +29,9 @@
         </c:if>
         <c:forEach items="${records}" var="record">
             <tr>
-                <td>${record.itemNo}</td>
-                <td>${record.itemName}</td>
-                <td>${record.purpose}</td>
+                <td><c:out value="${record.itemNo}"/></td>
+                <td><c:out value="${record.itemName}"/></td>
+                <td><c:out value="${record.purpose}"/></td>
                 <td>${record.applyTimeText}</td>
                 <td>${record.planReturnTimeText}</td>
                 <td>${record.actualReturnTimeText}</td>
@@ -58,7 +54,7 @@
                         </c:otherwise>
                     </c:choose>
                 </td>
-                <td>${record.auditComment}</td>
+                <td><c:out value="${record.auditComment}"/></td>
             </tr>
         </c:forEach>
         </tbody>

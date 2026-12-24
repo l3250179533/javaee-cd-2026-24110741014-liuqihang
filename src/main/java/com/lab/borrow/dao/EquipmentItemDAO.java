@@ -124,6 +124,49 @@ public class EquipmentItemDAO {
         return 0;
     }
 
+    /** 指定状态的设备种类数（统计页看板用）。 */
+    public int countByStatus(String itemStatus) {
+        String sql = "SELECT COUNT(*) FROM equipment_item WHERE item_status = ?";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setString(1, itemStatus);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            DBUtil.release(rs, ps, conn);
+        }
+        return 0;
+    }
+
+    /** 库存为 0 的设备种类数（含已全部借出与维修停用）。 */
+    public int countEmptyStock() {
+        String sql = "SELECT COUNT(*) FROM equipment_item WHERE total_qty = 0";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            DBUtil.release(rs, ps, conn);
+        }
+        return 0;
+    }
+
     /** 新增设备。 */
     public int insert(EquipmentItem item) {
         String sql = "INSERT INTO equipment_item "

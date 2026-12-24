@@ -53,6 +53,8 @@ public class StatsServlet extends HttpServlet {
         req.setAttribute("statusCount", statusCount);
         req.setAttribute("statusOrder", statusOrder);
         req.setAttribute("inStockKinds", itemDAO.countInStock());
+        req.setAttribute("emptyStockKinds", itemDAO.countEmptyStock());
+        req.setAttribute("fixingKinds", itemDAO.countByStatus("FIXING"));
         req.setAttribute("waitingCount", recordDAO.countWaiting());
         req.setAttribute("pageTitle", "借用统计");
         req.getRequestDispatcher("/WEB-INF/views/admin/stats.jsp").forward(req, resp);

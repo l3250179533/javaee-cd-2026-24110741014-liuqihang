@@ -5,14 +5,10 @@
 <div class="page">
     <h3>借用审批</h3>
 
-    <%
-    String msg = request.getParameter("msg");
-    if (msg != null && !msg.isEmpty()) {
-    %>
-        <div class="msg-success"><%= msg %></div>
-    <%
-    }
-    %>
+    <%-- 提示信息统一转义输出，避免地址栏参数造成脚本注入 --%>
+    <c:if test="${not empty param.msg}">
+        <div class="msg-success"><c:out value="${param.msg}"/></div>
+    </c:if>
 
     <%-- 视图切换 --%>
     <div class="filter-bar">

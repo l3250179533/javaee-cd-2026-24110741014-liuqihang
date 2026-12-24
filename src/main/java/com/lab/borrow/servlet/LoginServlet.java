@@ -48,6 +48,8 @@ public class LoginServlet extends HttpServlet {
             // 只记录账号，不记录密码
             System.out.println("[auth] 登录失败: " + username);
             req.setAttribute("error", "账号或密码不正确");
+            // 回填账号，避免用户重新输入
+            req.setAttribute("username", username.trim());
             req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
             return;
         }
