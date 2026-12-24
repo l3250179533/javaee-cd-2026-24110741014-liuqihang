@@ -1,0 +1,17 @@
+# ============================================================
+# 数据库连接配置模板
+# 使用方法：
+#   1. 复制本文件为 db.properties（与本文件同目录）
+#   2. 按本机 MySQL 实际情况修改 url / username / password
+#   3. db.properties 含真实密码，已被 .gitignore 排除，不要提交
+# 优先级：环境变量 DB_URL / DB_USER / DB_PASSWORD 高于本文件
+# ============================================================
+
+jdbc.driver=com.mysql.cj.jdbc.Driver
+
+# 建库脚本见仓库 db/schema.sql，数据库名 lab_borrow_db
+jdbc.url=jdbc:mysql://localhost:3306/lab_borrow_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+
+jdbc.username=root
+
+jdbc.password=请修改为你的MySQL密码
