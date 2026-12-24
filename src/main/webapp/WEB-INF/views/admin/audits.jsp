@@ -80,8 +80,8 @@
                                     onclick="return confirm('确认设备已归还？');">确认归还</button>
                         </form>
                     </c:if>
-                    <c:if test="${record.recordStatus == 'DENIED' || record.recordStatus == 'FINISHED'}">
-                        <small>意见：${empty record.auditComment ? '—' : record.auditComment}</small>
+                    <c:if test="${not empty record.auditComment}">
+                        <small>意见：${record.auditComment}</small>
                     </c:if>
                 </td>
             </tr>
