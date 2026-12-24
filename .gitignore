@@ -1,0 +1,13 @@
+# 编译产物
+target/
+
+# IDE 配置
+.idea/
+*.iml
+
+# 数据库本地配置（含真实密码，禁止入库；仓库提供 db.properties.example 模板）
+src/main/resources/db.properties
+
+# 系统与日志
+.DS_Store
+*.log
