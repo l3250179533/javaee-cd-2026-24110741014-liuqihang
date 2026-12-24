@@ -12,7 +12,7 @@
     }
     %>
 
-    <div class="form-card" style="margin:0; width:520px;">
+    <div class="form-card" style="width:520px; margin:0 auto;">
         <form action="<%= request.getContextPath() %>/admin/items" method="post">
             <input type="hidden" name="action" value="save">
             <c:if test="${not empty item.id}">

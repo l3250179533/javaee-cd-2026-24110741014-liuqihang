@@ -12,7 +12,7 @@
     }
     %>
 
-    <table class="grid" style="width:auto; margin-bottom:20px;">
+    <table class="grid" style="width:auto; margin:0 auto 20px;">
         <tr>
             <th>设备编号</th><td>${item.itemNo}</td>
             <th>分类</th><td>${item.category}</td>
@@ -26,7 +26,7 @@
         </tr>
     </table>
 
-    <div class="form-card" style="margin:0;">
+    <div class="form-card" style="margin:0 auto;">
         <form action="<%= request.getContextPath() %>/student/borrow" method="post">
             <input type="hidden" name="itemId" value="${item.id}">
             <div class="form-group">

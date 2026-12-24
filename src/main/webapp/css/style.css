@@ -40,9 +40,13 @@ body {
 }
 .navbar a.active { font-weight: bold; border-bottom: 2px solid #2e7d32; }
 
-/* 主体 */
-.page { margin: 24px 32px; }
-.page h3 { margin: 0 0 14px; color: #2e7d32; }
+/* 主体：内容区块居中，两侧留白自适应 */
+.page {
+    max-width: 1080px;
+    margin: 28px auto 40px;
+    padding: 0 20px;
+}
+.page h3 { margin: 0 0 18px; color: #2e7d32; text-align: center; }
 
 /* 表格 */
 table.grid {
