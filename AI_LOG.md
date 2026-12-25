@@ -19,6 +19,14 @@
 | 11 | 2026-12-24 | 文档套件撰写 | 以真实代码与真实测试结果为依据，产出需求规格说明书、架构+数据库+接口、测试用例/报告/缺陷登记、README、AI_LOG | AI 产出 9 个文档 | 采纳；测试报告中"已执行条目"严格对应本轮真实执行结果，其余标注待回归 |
 | 12 | 2026-12-24 | Git 过程组织 | 要求 feature 分支+dev 合并留痕、里程碑标签建议（v0.1/v0.2/v0.5/v1.0）、提交信息按"类型(范围): 说明" | AI 给出分支/合并/打标签命令并代执行 | 采纳 |
 
+### 记录 6 补充说明：认证授权模块
+
+- **提示词要点**：要求用 `@WebFilter` 注解实现一个认证授权过滤器，同时覆盖 `/student/*` 与 `/admin/*`；未登录一律重定向到 `/auth/login`；已登录但角色不匹配时不得放行，须重定向到本人身份的首页；登录密码用 JDK 自带 `MessageDigest` 做 SHA-256 摘要后与库中 `password_hash` 比对；所有 JSP 放进 `/WEB-INF/views/` 只允许经 Servlet forward 访问；注册校验账号格式、长度、两次密码一致性与账号唯一性。
+- **AI 初版产出要点**：`AuthFilter` 从 `HttpSession` 取 `currentUser`，为空即 `sendRedirect` 到 `/auth/login`；非空时按请求 URI 前缀判断 `"/admin/"`、`"/student/"` 并读取 `UserAccount.isAdmin()` 做角色判定，不符则重定向到对应首页，其余情况 `chain.doFilter` 放行；`LoginServlet` 用 `SecurityUtil.sha256Hex` 摘要比对，成功后按 `isAdmin()` 分流 `/admin/items` 或 `/student/items`；配套 `RegisterServlet`、`LogoutServlet`、`web.xml`（Servlet 4.0）与登录/注册页。
+- **采纳情况**：整体结构采纳（过滤器 + 4 个认证相关 Servlet + WEB-INF 视图方案），未更换技术路线。
+- **人工修改点**：① AI 初版只做了"未登录拦截"，未写角色互斥分支，本人补上"学生访问 `/admin/*` 回 `/student/items`、管理员访问 `/student/*` 回 `/admin/items`"两段；② 过滤器映射范围初版含 `/*`，会导致登录页自身也被拦截而形成循环重定向，本人收窄为 `{"/student/*", "/admin/*"}`，并改用 `req.getSession(false)` 避免为匿名请求创建会话；③ 登录失败提示统一为"账号或密码不正确"（不区分账号不存在与密码错误），并只把账号回填到表单；④ 绿色主题等样式细节人工调整。
+- **验证方式**：部署后实测三条路径并截图留档——未登录直接访问 `/admin/items` → 302 到 `/auth/login`（TC-06）；学生登录后访问 `/admin/items` → 302 到 `/student/items`（TC-07）；管理员登录后访问 `/student/items` → 302 到 `/admin/items`。另验证 `/WEB-INF/views/` 下 JSP 无法直接请求（TC-08/A12）。
+
 ## 未采纳或待改进的 AI 建议
 
 | 建议 | 处置 |
