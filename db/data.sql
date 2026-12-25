@@ -4,6 +4,10 @@
 -- 演示账号（密码均为 123456，存储为 SHA-256 摘要）：
 --   admin   / 123456  （管理员）
 --   student / 123456  （学生）
+--
+-- 状态取值约定：本脚本 item_status / record_status / role 全部使用枚举字符串
+--   （IN_STOCK/LENT/FIXING、WAITING/PASSED/DENIED/FINISHED/LATE、ADMIN/STUDENT），
+--   与 schema.sql 列注释及实体状态常量一致，不使用数值状态码。
 -- ============================================================
 USE lab_borrow_db;
 
